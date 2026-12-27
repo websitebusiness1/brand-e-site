@@ -71,7 +71,7 @@ export default function ProductPage() {
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_24rem] lg:gap-14">
         <Gallery images={images} name={product.name} />
 
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="lg:sticky lg:top-60 lg:self-start">
           <p className="eyebrow">{product.category}</p>
           <h1 className="mt-2 text-4xl sm:text-5xl">{product.name}</h1>
           <p className="mt-4 text-xl">

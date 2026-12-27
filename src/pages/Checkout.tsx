@@ -95,7 +95,7 @@ export default function Checkout() {
           </fieldset>
         </div>
 
-        <aside className="lg:sticky lg:top-28 lg:self-start">
+        <aside className="lg:sticky lg:top-60 lg:self-start">
           <p className="eyebrow mb-4">Order summary</p>
           <ul className="space-y-3 border-y border-white/15 py-4 text-sm">
             {cart.items.map((i) => (

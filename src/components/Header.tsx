@@ -29,42 +29,45 @@ export default function Header() {
   }, [menu, searching]);
 
   const cartButton = (
-    <button type="button" onClick={() => { setMenu('closed'); openCart(); }} className="relative p-2" aria-label={`Open cart, ${count} item${count === 1 ? '' : 's'}`}>
+    <button type="button" onClick={() => { setMenu('closed'); openCart(); }} className="relative p-1.5 sm:p-2" aria-label={`Open cart, ${count} item${count === 1 ? '' : 's'}`}>
       <CartIcon />
       {count > 0 && <span className="absolute -right-0.5 top-0 flex h-[18px] min-w-[18px] items-center justify-center bg-accent px-1 text-[11px] font-bold leading-none">{count}</span>}
     </button>
   );
   const brand = logo
-    ? <img src={logo} alt={store.name} className="h-9 w-auto max-w-[11rem] object-contain" />
-    : <span className="text-xl uppercase tracking-[0.12em] sm:text-2xl" style={{ fontFamily: 'var(--font-heading)' }}>{store.name}</span>;
+    ? <img src={logo} alt={store.name} className="h-20 w-auto max-w-[50vw] object-contain lg:h-24 md:max-w-[28rem]" />
+    : <span className="text-center text-2xl uppercase tracking-[0.12em] md:text-4xl" style={{ fontFamily: 'var(--font-heading)' }}>{store.name}</span>;
   const link = ({ isActive }: { isActive: boolean }) => `px-3 py-2 text-xs font-medium uppercase tracking-[0.2em] transition-colors ${isActive ? 'text-bone' : 'text-white/60 hover:text-bone'}`;
 
   return (
     <>
       <header className="sticky top-0 z-40 bg-ink/90 backdrop-blur">
         {settings?.announcement && <Marquee text={settings.announcement} />}
-        <div className="mx-auto max-w-[90rem] border-b border-white/15 px-3 py-3 sm:px-8">
+        <div className="mx-auto max-w-[90rem] border-b border-white/15 px-1.5 py-3 sm:px-8">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center md:hidden">
-            <div><button type="button" className="p-2" onClick={() => setMenu('main')} aria-label="Open menu" aria-expanded={menu !== 'closed'}><MenuIcon /></button></div>
-            <Link to="/" className="flex justify-center px-2" aria-label={`${store.name} home`}>{brand}</Link>
-            <div className="flex items-center justify-end gap-1">
-              <button type="button" className="p-2" onClick={() => setSearching(true)} aria-label="Search"><SearchIcon /></button>
+            <div><button type="button" className="p-1.5 sm:p-2" onClick={() => setMenu('main')} aria-label="Open menu" aria-expanded={menu !== 'closed'}><MenuIcon /></button></div>
+            <Link to="/" className="flex justify-center sm:px-2" aria-label={`${store.name} home`}>{brand}</Link>
+            <div className="flex items-center justify-end sm:gap-1">
+              <button type="button" className="p-1.5 sm:p-2" onClick={() => setSearching(true)} aria-label="Search"><SearchIcon /></button>
               {cartButton}
             </div>
           </div>
-          <div className="hidden items-center justify-between gap-8 md:flex">
-            <Link to="/" aria-label={`${store.name} home`}>{brand}</Link>
-            <nav aria-label="Main" className="flex items-center">
+          <div className="hidden md:block">
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+              <div />
+              <Link to="/" className="flex justify-center" aria-label={`${store.name} home`}>{brand}</Link>
+              <div className="flex items-center justify-end gap-1">
+                <button type="button" className="p-2" onClick={() => setSearching(true)} aria-label="Search"><SearchIcon /></button>
+                {cartButton}
+              </div>
+            </div>
+            <nav aria-label="Main" className="mt-2 flex items-center justify-center">
               <NavLink to="/shop" end className={link}>Shop</NavLink>
               <NavLink to="/shop?c=new" className={link}>New</NavLink>
               {lookbooks.length > 0 && <NavLink to="/lookbook" className={link}>Lookbook</NavLink>}
               {videos.length > 0 && <NavLink to="/videos" className={link}>Videos</NavLink>}
               <NavLink to="/contact" className={link}>Contact</NavLink>
             </nav>
-            <div className="flex items-center gap-1">
-              <button type="button" className="p-2" onClick={() => setSearching(true)} aria-label="Search"><SearchIcon /></button>
-              {cartButton}
-            </div>
           </div>
         </div>
       </header>

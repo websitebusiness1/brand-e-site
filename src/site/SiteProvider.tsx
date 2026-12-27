@@ -3,9 +3,17 @@ import { supabase } from '@/lib/supabase';
 import { errorMessage } from '@/lib/format';
 import { FontRole, FontsConfig, ROLES, cssFamily, findFont, googleFontsUrl } from '@/lib/fonts';
 import { applyAccent } from '@/lib/accent';
+import { publicImageUrl } from '@/lib/storage';
+import Splash from '@/components/Splash';
 import type { HomepageSection, Lookbook, LookbookPhoto, Product, ProductImage, ProductVariant, Store, StoreSettings, Video } from '@/lib/types';
 
 export const STORE_SLUG = (import.meta.env.VITE_STORE_SLUG as string | undefined) || 'brand-a';
+
+// Remember the logo so returning visitors see it immediately, before the store has loaded.
+const LOGO_KEY = `logo:${STORE_SLUG}`;
+function savedLogo(): string | null {
+  try { return localStorage.getItem(LOGO_KEY); } catch { return null; }
+}
 
 interface Site {
   store: Store;
@@ -74,6 +82,9 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const [boot, setBoot] = useState<Boot>({ status: 'loading' });
   const [catalogError, setCatalogError] = useState<string | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
+  const [splash, setSplash] = useState(true);
+  const [cachedLogo] = useState(savedLogo);
+  const endSplash = useCallback(() => setSplash(false), []);
 
   const fetchContent = useCallback(async (): Promise<Content | null | 'error'> => {
     const { data, error } = await supabase.rpc('get_site_content', { p_store_slug: STORE_SLUG, p_preview_token: previewKey() });
@@ -104,6 +115,11 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!content) return;
     document.title = content.store.name;
+    const url = publicImageUrl(content.store.logo_path);
+    try {
+      if (url) localStorage.setItem(LOGO_KEY, url);
+      else localStorage.removeItem(LOGO_KEY);
+    } catch { /* private browsing: just skip */ }
     if (content.preview) {
       let m = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
       if (!m) { m = document.createElement('meta'); m.name = 'robots'; document.head.appendChild(m); }
@@ -138,9 +154,16 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     cartOpen, openCart: () => setCartOpen(true), closeCart: () => setCartOpen(false),
   }), [content, imagesBy, variantsBy, photosBy, catalogError, reloadCatalog, cartOpen]);
 
-  if (boot.status === 'loading') {
-    return <div className="flex min-h-screen items-center justify-center"><span className="text-sm uppercase tracking-[0.3em] text-white/50">Loading</span></div>;
-  }
+  const loader = splash && boot.status !== 'missing' ? (
+    <Splash
+      logo={content ? publicImageUrl(content.store.logo_path) : cachedLogo}
+      name={content?.store.name ?? ''}
+      ready={Boolean(content)}
+      onDone={endSplash}
+    />
+  ) : null;
+
+  if (boot.status === 'loading') return <>{null}{loader}</>;
   if (boot.status === 'missing' || !value) {
     return (
       <div className="mx-auto flex min-h-screen max-w-lg flex-col justify-center px-6">
@@ -149,5 +172,5 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       </div>
     );
   }
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return <><Ctx.Provider value={value}>{children}</Ctx.Provider>{loader}</>;
 }

@@ -22,11 +22,11 @@ export default function ProductCard({ product, images, soldOut, delay = 0 }: { p
           )}
           {(soldOut || onSale) && <span className={`pill absolute left-3 top-3 ${!soldOut ? 'border-transparent bg-accent' : ''}`} style={!soldOut ? { color: 'var(--on-accent)' } : undefined}>{soldOut ? 'Sold out' : 'Sale'}</span>}
         </div>
-        <div className="mt-4 flex items-start justify-between gap-3">
-          <h3 className="nav-font text-sm font-medium uppercase leading-snug tracking-[0.1em]" style={{ fontFamily: 'var(--font-nav)' }}>{product.name}</h3>
-          <p className="nav-font shrink-0 text-sm">
+        <div className="mt-4">
+          <h3 className="nav-font text-sm font-medium uppercase leading-snug tracking-[0.1em] break-words" style={{ fontFamily: 'var(--font-nav)' }}>{product.name}</h3>
+          <p className="nav-font mt-1.5 flex flex-wrap gap-x-2 text-sm">
             {formatPHP(product.price)}
-            {onSale && <span className="ml-2 text-white/45 line-through">{formatPHP(product.compare_at_price as number)}</span>}
+            {onSale && <span className="text-white/45 line-through">{formatPHP(product.compare_at_price as number)}</span>}
           </p>
         </div>
       </Link>

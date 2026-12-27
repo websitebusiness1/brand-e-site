@@ -35,7 +35,7 @@ export default function Header() {
     </button>
   );
   const brand = logo
-    ? <img src={logo} alt={store.name} className="h-20 w-auto max-w-[50vw] object-contain lg:h-24 md:max-w-[28rem]" />
+    ? <img src={logo} alt={store.name} className="h-20 w-auto mix-blend-screen max-w-[50vw] object-contain lg:h-24 md:max-w-[28rem]" />
     : <span className="text-center text-2xl uppercase tracking-[0.12em] md:text-4xl" style={{ fontFamily: 'var(--font-heading)' }}>{store.name}</span>;
   const link = ({ isActive }: { isActive: boolean }) => `px-3 py-2 text-xs font-medium uppercase tracking-[0.2em] transition-colors ${isActive ? 'text-bone' : 'text-white/60 hover:text-bone'}`;
 

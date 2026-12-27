@@ -39,7 +39,7 @@ export default function Splash({ logo, name, ready, onDone }: Props) {
     <div role="status" aria-label="Loading"
       className={`fixed inset-0 z-[100] flex items-center justify-center bg-ink px-8 transition-opacity duration-[400ms] ${leaving ? 'pointer-events-none opacity-0' : 'opacity-100'}`}>
       {logo ? (
-        <img src={logo} alt="" className="splash-logo max-h-40 w-auto max-w-[70vw] object-contain sm:max-w-sm"
+        <img src={logo} alt="" className="splash-logo mix-blend-screen max-h-40 w-auto max-w-[70vw] object-contain sm:max-w-sm"
           onLoad={() => setShownAt((t) => t ?? Date.now())} onError={() => setShownAt((t) => t ?? Date.now())} />
       ) : (
         <span className="splash-logo text-center text-3xl uppercase tracking-[0.28em]">{name}</span>

@@ -27,7 +27,7 @@ export default function LogoHero({ title, body, first, imageUrl, videoUrl, butto
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(255,255,255,0.12),transparent_62%)]" />
       )}
       {!hasMedia && logo && (
-        <div aria-hidden className="logo-stage pointer-events-none absolute inset-x-0 top-[6%] flex h-[56%] items-center justify-center">
+        <div aria-hidden className="logo-stage mix-blend-screen pointer-events-none absolute inset-x-0 top-[6%] flex h-[56%] items-center justify-center">
           <div className="logo-float h-full">
             <div className="logo-3d relative h-full aspect-square">
               {layers.map((i) => (
